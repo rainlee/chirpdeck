@@ -8,6 +8,16 @@ Give a small game a consistent set of sounds without installing a synthesizer. D
 
 Need more variations? [Hear the Pocket 72 demo](https://chirpdeck.pages.dev/pocket-72/?ref=github) to compare 12 game actions in nine seconds. The separate pack has six takes per action. Its planned price is US$9. It’s available to preview only.
 
+## Pixel Pairs · free 16×16 game icons and sounds
+
+[![Three coin pickups, button press and release, menu, jump, heal, hint, unlock, error and clear](pixel-pairs/preview.png)](https://chirpdeck.pages.dev/pixel-pairs/?ref=github)
+
+[Tap an icon to hear it](https://chirpdeck.pages.dev/pixel-pairs/?ref=github) · [Download the offline ZIP](https://github.com/rainlee/chirpdeck/releases/download/pixel-pairs-v1.0.0/Chirpdeck-Pixel-Pairs-1.0.zip) · [Browse the PNGs](pixel-pairs/)
+
+Pair [heal.png](pixel-pairs/16/heal.png) with [heal.wav](sfx/heal.wav), or play the numbered coins in order. The ZIP includes the 12 free WAVs above, 36 transparent PNGs in 16, 32 and 64 px sizes and an offline soundboard. Slice [atlas.png](pixel-pairs/atlas.png) into 16 px cells with no padding. [index.csv](pixel-pairs/index.csv) maps the cells to WAV paths from the project root.
+
+You can adapt the icons for personal and commercial games, apps and videos. Credit is optional. Please do not redistribute the files as an asset library. The pixel art was drawn in code with AI assistance.
+
 ## Score a gameplay clip with an agent
 
 [Chirpdeck SFX skill](skills/chirpdeck-sfx/SKILL.md) · [Hear the 1.6-second example](https://raw.githubusercontent.com/rainlee/chirpdeck/main/examples/jump-pass.wav)

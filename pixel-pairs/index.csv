@@ -1,0 +1,13 @@
+id,x_px,y_px,width,height,wav,duration_ms
+coin-soft,0,0,16,16,sfx/coin-soft.wav,290
+coin-mid,16,0,16,16,sfx/coin-mid.wav,290
+coin-high,32,0,16,16,sfx/coin-high.wav,290
+button-in,48,0,16,16,sfx/button-in.wav,53
+button-out,0,16,16,16,sfx/button-out.wav,130
+menu-open,16,16,16,16,sfx/menu-open.wav,199
+hop,32,16,16,16,sfx/hop.wav,248
+heal,48,16,16,16,sfx/heal.wav,464
+hint,0,32,16,16,sfx/hint.wav,367
+unlock,16,32,16,16,sfx/unlock.wav,423
+invalid,32,32,16,16,sfx/invalid.wav,216
+stage-clear,48,32,16,16,sfx/stage-clear.wav,811
