@@ -2,11 +2,17 @@
 
 # Chirpdeck · Game Jam Kit
 
-[Play in your browser](https://chirpdeck.pages.dev/?ref=github) · [Download the kit](https://github.com/rainlee/chirpdeck/releases/download/v1.0.0/Chirpdeck-Game-Jam-Kit-v1.zip) · [Browse the WAVs](sfx/)
+[Play in your browser](https://chirpdeck.pages.dev/?ref=github) · [Download the kit](https://github.com/rainlee/chirpdeck/releases/latest) · [Browse the WAVs](sfx/)
 
 Give a small game a consistent set of sounds without installing a synthesizer. Drop the WAVs into your asset folder or open **Chirpdeck.html** from the extracted ZIP to make changes offline. The editor runs locally and makes no network requests.
 
 Need more variations? [Hear the Pocket 72 demo](https://chirpdeck.pages.dev/pocket-72/?ref=github) to compare 12 game actions in nine seconds. The separate pack has six takes per action. Its planned price is US$9. It’s available to preview only.
+
+## Make a three-note pickup
+
+[Open the coin preset](https://chirpdeck.pages.dev/?ref=github#0,0,80,25) and choose **3 pitches**. Listen to **Repeat**, then **Rising**. Pick a step of 1, 2 or 4 semitones. **Save 3 WAVs** downloads a ZIP with low, mid and high notes, their settings and usage terms. Keep the low note for a single pickup and play the other two when the player collects a streak.
+
+For repeated actions, pick a different sound from the last one played. In Godot 4, use [AudioStreamRandomizer](https://docs.godotengine.org/en/stable/classes/class_audiostreamrandomizer.html) with the three WAVs in Random No Repeats mode. Keep the random pitch multiplier at 1.0 to preserve the pitches.
 
 ## Add sounds to a JavaScript game
 
