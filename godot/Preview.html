@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Godot 4 AudioStreamRandomizer maker · Chirpdeck</title>
+<meta name="description" content="Turn WAV variations into a Godot 4 .tres sound resource. Avoid immediate repeats or cycle through an ordered set. Includes a free pickup sound kit.">
+<link rel="icon" href="data:,">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ed;color:#222339;font:16px/1.5 ui-rounded,system-ui,sans-serif}
+main{max-width:1080px;padding:20px 26px 44px;margin:auto}
+nav,footer,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{border-bottom:2px solid;padding-bottom:15px}nav a:first-child{font-size:23px;letter-spacing:-1px;font-weight:900;text-decoration:none}
+a{color:inherit;font-weight:720;text-underline-offset:4px}
+nav a:last-child{font-size:14px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:5%;margin:48px 0;align-items:center}
+h1,h2,p{margin:0}h1{font-size:clamp(45px,6vw,73px);line-height:1;letter-spacing:-.065em;margin:20px 0}
+h2{font-size:24px;letter-spacing:-.04em;line-height:1.2}
+.tag{font:bold 13px/1.4 ui-monospace,monospace;letter-spacing:.075em;display:inline-block;padding:5px 9px;border:2px solid;background:#ffe07d;border-radius:7px}
+.lead{font-size:18px;margin-bottom:24px}
+code{font:600 .9em ui-monospace,monospace;overflow-wrap:anywhere}
+a.cta,button{font:inherit;font-weight:790;cursor:pointer;color:#222339;background:#a6efcd;box-shadow:0 4px #141424;border:2px solid #19192a;border-radius:13px;display:block;min-height:47px;padding:10px 14px;text-align:center;text-decoration:none;touch-action:manipulation}
+a.cta{max-width:340px;background:#ffe180}
+button:active,.cta:active{box-shadow:none;transform:translateY(3px)}
+:focus-visible{outline:3px solid #916bff;outline-offset:4px}
+small{display:block;font-size:14px;margin-top:13px;color:#52546a}
+#lab{background:#27283e;color:#fffdf9;padding:24px;border-radius:25px;box-shadow:0 7px #141424;border:2px solid #121222}
+#lab small{color:#cacbdd}#lab h2{font-size:21px}
+#demo{color:#9ef6d7;background:transparent;padding:4px 0;border:0;box-shadow:none;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#list{max-height:207px;overflow:auto;padding:3px 4px 4px;margin:7px -4px 16px;display:grid;gap:8px}
+.clip{background:#3c3e5b;display:flex;gap:12px;align-items:center;border-radius:11px;padding:10px;border:2px solid transparent;min-width:0}
+.clip.on{border-color:#9ef6d7;color:#9ef6d7}
+.clip b{background:var(--color);color:#222339;font-size:15px;line-height:34px;text-align:center;border-radius:9px;min-width:36px}
+.clip span{overflow-wrap:anywhere;flex:1;font:600 15px ui-monospace,monospace}
+.clip i{font-style:normal;font-size:13px;min-width:18px}
+#line{min-height:46px;font-size:14px;color:#d6d7eb;margin:8px 0 12px}#line.error{color:#ffcd90}
+fieldset{margin:0;padding:0;border:0;display:flex;gap:14px;flex-wrap:wrap}
+fieldset label{font-weight:700;cursor:pointer;font-size:15px;display:flex;align-items:center;gap:7px;padding:6px 0}input[type=radio]{width:19px;height:19px;accent-color:#95efd1;margin:0}
+.row>*{flex:1}#pick{background:#d2c2ff}#save{background:#ffdc78;margin-top:12px;width:100%}#save:disabled{opacity:.55;cursor:default}
+article{padding:24px;background:#fff;border:2px solid;border-radius:19px;box-shadow:0 4px #222339}
+ol{margin:16px 0 0;padding-left:24px}li{padding:4px 0 4px 4px}li::marker{font-weight:850}
+footer{margin:28px 0;align-items:flex-start;flex-wrap:wrap}
+#more{background:#d8cfff;border:2px solid;border-radius:16px;padding:21px;margin:24px 0}#more p{margin:9px 0}
+@media(max-width:780px){main{padding:16px;max-width:560px}section{display:block;margin:23px 0 30px}#lab{padding:16px;margin-top:24px}a.cta{max-width:none}h1{margin:12px 0}.lead{font-size:16px;margin-bottom:15px}.row{gap:7px}.row button{padding:10px 4px;font-size:15px}.clip span{font-size:13px}article{padding:16px}nav a:last-child{font-size:13px}fieldset{gap:12px}}
+</style>
+</head>
+<body><main>
+<nav><a data-local href="/">Chirpdeck</a><a data-local href="/pixel-pairs/">Free icons &amp; WAVs ↗</a></nav>
+<section>
+<div><span class="tag">GODOT 4 · AUDIO</span>
+<h1>One pickup.<br>Three chimes.</h1>
+<p class="lead">Give repeated actions a little variety. Try the coin sounds, or turn your own WAVs into an <code>AudioStreamRandomizer</code> for Godot 4.</p>
+<strong>Free pickup kit · Offline edition</strong>
+<small>3 WAVs · 2 ready-made .tres files · offline tool<br>Commercial games welcome. No credit required.</small>
+</div>
+<div id="lab">
+<div class="line"><h2 id="heading">Coin sounds</h2><button id="demo" type="button">Reset demo</button></div>
+<div id="list"></div>
+<fieldset aria-label="Playback mode"><label><input type="radio" checked name="mode" value="shuffle">No repeats</label><label><input type="radio" name="mode" value="cycle">In order</label></fieldset>
+<p id="line" role="status"></p>
+<div class="row"><button id="play">▶ Play next</button><button id="pick">Choose WAVs</button></div>
+<input id="files" type="file" multiple hidden accept=".wav,audio/wav">
+<button id="save">Save shuffle.tres ↓</button>
+<small>Choose 2–64 WAVs from one folder. Audio and filenames stay on your device. Export saves references only.</small>
+</div>
+</section>
+<article>
+<h2>Use it in Godot 4</h2>
+<ol>
+<li>Extract the kit. Copy the <code>Chirpdeck</code> folder into your project. For your own files, save the .tres beside the WAVs and move them together. Keep the exact filenames.</li>
+<li>Let the editor import the WAVs. Select an <code>AudioStreamPlayer</code> and drag <code>shuffle.tres</code> into its Stream property.</li>
+<li>Call <code>play()</code> each time the player collects a coin. Use <code>cycle.tres</code> to play the cues in sequence. Preview order here is illustrative.</li>
+</ol>
+<small>If your sound lasts only a fraction of a second, compare it on your target device. For rapid pickups, try raising Max Polyphony to 3. Check that each WAV plays on its own before testing the pool.</small>
+</article>
+<div id="more"><h2>Need more than three variations?</h2><p>Compare six takes of a coin, menu click or jump in Pocket 72. Preview only. Sales haven’t opened yet.</p>
+<a data-local id="pack" href="/?audition=0&amp;ref=godot">Compare six coin sounds ↗</a></div>
+<footer><a data-local href="/?ref=godot">Make a free WAV ↗</a><a href="https://docs.godotengine.org/en/stable/classes/class_audiostreamrandomizer.html">Godot reference ↗</a></footer>
+<small>Made with AI assistance. The example sounds are synthesized in code. Use them in personal and commercial games, apps and videos. Please don’t redistribute them as a standalone sound library. You need permission to use any files you bring. This offline page does not collect data. External links open in your browser.</small>
+</main>
+<script>
+'use strict';
+// Relative paths keep each resource portable with its WAVs. Do not include absolute paths.
+function makePool(files,mode){
+ if(!['shuffle','cycle'].includes(mode))throw Error('Choose a playback mode.');
+ if(files.length<2||files.length>64)throw Error('Choose 2 to 64 WAVs from the same folder.');
+ if(files.some(name=>typeof name!=='string'||!/^([\p{Letter}\p{Number}_()-][\p{Letter}\p{Number}\p{Mark}_. ()-]*)\.wav$/iu.test(name)||name.includes('..')||/[\r\n]/.test(name)))
+  throw Error('Use WAV filenames with letters, numbers, spaces, dots, parentheses, underscores or dashes.');
+ if(new Set(files.map(x=>x.normalize('NFC').toLowerCase())).size!==files.length)
+  throw Error('Two clips have the same name. Rename one and select the files again.');
+ return [
+  '[gd_resource type="AudioStreamRandomizer" load_steps='+(files.length+1)+' format=3]','',
+  ...files.map((f,i)=>'[ext_resource type="AudioStream" path="'+f+'" id="'+(i+1)+'_cue"]'),'',
+  '[resource]','playback_mode = '+(mode==='cycle'?2:0),'streams_count = '+files.length,
+  ...files.map((_,i)=>'stream_'+i+'/stream = ExtResource("'+(i+1)+'_cue")'),''
+ ].join('\n')
+}
+if(typeof module!=='undefined')module.exports={makePool}
+
+const $=id=>document.getElementById(id)
+const qa=new URLSearchParams(location.search).has('qa')
+const sampleNames=['coin-soft.wav','coin-mid.wav','coin-high.wav']
+const base='Chirpdeck/'
+const track=k=>{ /*COUNT*/ }
+let pool=[],urls=[],last=-1,voice=null,custom=false
+const mode=()=>document.querySelector('input[name=mode]:checked').value
+function halt(){
+ if(voice){voice.pause();voice.removeAttribute('src');voice=null}
+}
+function message(t,fail=false){$('line').textContent=t;$('line').classList.toggle('error',fail)}
+function update(){
+ halt();last=-1
+ for(const n of $('list').children){n.classList.remove('on');n.lastChild.textContent=''}
+ $('save').textContent='Save '+mode()+'.tres ↓'
+ message(mode()==='shuffle'?'Each play picks a different file from the last one.':'Play from top to bottom, then start again.')
+}
+function loadPool(files){
+ let sorted=files&&Array.from(files).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}))
+ let names=files?sorted.map(f=>f.name):sampleNames
+ try{makePool(names,mode())}catch(e){message(e.message+' Current list unchanged.',true);return}
+ halt()
+ if(custom)urls.forEach(u=>URL.revokeObjectURL(u))
+ custom=!!files;pool=names
+ urls=custom?sorted.map(f=>URL.createObjectURL(f)):names.map(f=>base+f)
+ $('heading').textContent=custom?names.length+' WAV files':'Coin sounds'
+ $('list').replaceChildren()
+ names.forEach((name,i)=>{
+  let row=document.createElement('div');row.className='clip'
+  const idx=document.createElement('b'),label=document.createElement('span'),mark=document.createElement('i')
+  idx.textContent=i+1;label.textContent=name;idx.style.setProperty('--color',['#ffdb80','#a6ecd7','#d7c6ff'][i%3])
+  row.append(idx,label,mark);$('list').append(row)
+ })
+ $('list').scrollTop=0;update()
+}
+$('demo').onclick=()=>loadPool(null)
+$('pick').onclick=()=>$('files').click()
+$('files').onchange=e=>{if(e.target.files.length)loadPool(e.target.files);e.target.value=''}
+document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=update)
+$('play').onclick=async()=>{
+ halt()
+ let next=(last+1)%pool.length
+ if(mode()==='shuffle'){
+  next=Math.floor(Math.random()*(pool.length-(last>=0?1:0)))
+  if(last>=0&&next>=last)next++
+ }
+ const a=voice=new Audio(urls[next]);a.volume=.56
+ try{await a.play()}catch(e){if(voice===a)message('Could not play this WAV. Check its format in Godot before exporting.',true);return}
+ if(voice!==a)return
+ last=next
+ for(const [i,row] of Array.from($('list').children).entries()){
+  row.classList.toggle('on',i===next);row.lastChild.textContent=i===next?'♪':''
+  if(i===next){
+   const list=$('list'),top=row.getBoundingClientRect().top-list.getBoundingClientRect().top
+   if(top<0||top+row.offsetHeight>list.clientHeight)list.scrollTop+=top
+  }
+ }
+ message('Played '+pool[next]);track('play')
+}
+$('save').onclick=()=>{
+ const blob=new Blob([makePool(pool,mode())],{type:'text/plain;charset=utf-8'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=mode()+'.tres'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ message('Save beside the '+pool.length+' WAVs shown above.');track(custom?'custom':'preset')
+}
+
+$('pack').onclick=()=>track('pack')
+document.querySelectorAll('[data-local]').forEach(a=>{
+ const u=new URL(a.getAttribute('href'),'https://chirpdeck.pages.dev')
+ if(qa)u.searchParams.set('qa','1')
+ a.href=u.href
+})
+loadPool(null);track('open')
+const via=new URLSearchParams(location.search).get('ref')
+if(['github','studio'].includes(via))track(via)
+</script></body></html>

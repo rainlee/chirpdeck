@@ -10,6 +10,12 @@ Give a small game a consistent set of sounds without installing a synthesizer. D
 
 Choose **Play all six** to compare timing and tone, or tap one variation to hear it alone. These previews are from Pocket 72, a separate pack of 72 WAVs. The planned price is US$9. You can request availability and license details now. Sales haven’t opened yet.
 
+## Godot 4 · AudioStreamRandomizer
+
+[Build a WAV pool](https://chirpdeck.pages.dev/godot/?ref=github) · [Download the free ZIP](https://chirpdeck.pages.dev/godot/Chirpdeck-Godot-Coins-1.0.zip) · [Setup guide](godot/)
+
+Drop the Chirpdeck folder into a Godot project. Put **shuffle.tres** on an AudioStreamPlayer to avoid repeating the same coin pickup twice in a row, or **cycle.tres** for a rising streak. The included offline tool also builds a resource for your own WAVs. Tested with Godot 4.4.1.
+
 ## Pixel Pairs · free 16×16 game icons and sounds
 
 [![Three coin pickups, button press and release, menu, jump, heal, hint, unlock, error and clear](pixel-pairs/preview.png)](https://chirpdeck.pages.dev/pixel-pairs/?ref=github)
