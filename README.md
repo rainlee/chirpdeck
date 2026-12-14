@@ -6,6 +6,8 @@
 
 Give a small game a consistent set of sounds without installing a synthesizer. Drop the WAVs into your asset folder or open **Chirpdeck.html** from the extracted ZIP to make changes offline. The editor runs locally and makes no network requests.
 
+Need more variations? [Hear the Pocket 72 demo](https://chirpdeck.pages.dev/pocket-72/?ref=github) to compare 12 game actions in nine seconds. The separate pack has six takes per action. Its planned price is US$9. It’s available to preview only.
+
 ## Play Glow Chime
 
 [Play the 20-second game](https://chirpdeck.pages.dev/glow/?ref=github) · [Download the offline game](https://github.com/rainlee/chirpdeck/raw/refs/heads/main/Glow-Chime.html)
