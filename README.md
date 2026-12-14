@@ -42,7 +42,9 @@ Open `jump-pass/preview.wav` to hear the timing. Use the individual WAVs in your
 
 [Open the coin preset](https://chirpdeck.pages.dev/?ref=github#0,0,80,25) and choose **3 pitches**. Listen to **Repeat**, then **Rising**. Pick a step of 1, 2 or 4 semitones. **Save 3 WAVs** downloads a ZIP with low, mid and high notes, their settings and usage terms. Keep the low note for a single pickup and play the other two when the player collects a streak.
 
-For repeated actions, pick a different sound from the last one played. In Godot 4, use [AudioStreamRandomizer](https://docs.godotengine.org/en/stable/classes/class_audiostreamrandomizer.html) with the three WAVs in Random No Repeats mode. Keep the random pitch multiplier at 1.0 to preserve the pitches.
+The [browser WAV generator](https://chirpdeck.pages.dev/?ref=github) and the current [offline editor](Chirpdeck.html) include two Godot 4 [AudioStreamRandomizer](https://docs.godotengine.org/en/stable/classes/class_audiostreamrandomizer.html) resources in each three-note ZIP. Put the WAVs and .tres files together in one project folder. After import, drag **coin-cycle.tres** into the Stream field of an AudioStreamPlayer for a rising streak, or use **coin-shuffle.tres** for random playback without adjacent repeats.
+
+The older v1.1.0 editor exports WAVs and settings only. For an existing trio, rename the WAVs with 01, 02 and 03 in low-to-high order before using the [pool maker](https://chirpdeck.pages.dev/godot/?ref=github).
 
 ## Add sounds to a JavaScript game
 
