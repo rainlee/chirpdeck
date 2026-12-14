@@ -6,6 +6,14 @@
 
 Give a small game a consistent set of sounds without installing a synthesizer. Drop the WAVs into your asset folder or open **Chirpdeck.html** from the extracted ZIP to make changes offline. The editor runs locally and makes no network requests.
 
+## Play Glow Chime
+
+[Play the 20-second game](https://chirpdeck.pages.dev/glow/?ref=github) · [Download the offline game](https://github.com/rainlee/chirpdeck/raw/refs/heads/main/Glow-Chime.html)
+
+Tap or press Space when the firefly reaches the gold arc. Three consecutive hits play the soft, mid and high coin sounds in order. The third hit earns 20 extra points. A miss resets the melody.
+
+The game is a separate, AI-assisted example. Save **Glow-Chime.html** and open it directly in your browser to play without a connection. The v1.0.0 sound kit is unchanged.
+
 ## Try a sound
 
 | Event | Files | Open a preset |
