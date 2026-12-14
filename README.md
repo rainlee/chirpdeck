@@ -14,7 +14,11 @@ Need more variations? [Hear the Pocket 72 demo](https://chirpdeck.pages.dev/pock
 
 Tap or press Space when the firefly reaches the gold arc. Three consecutive hits play the soft, mid and high coin sounds in order. The third hit earns 20 extra points. A miss resets the melody.
 
-The game is a separate, AI-assisted example. Save **Glow-Chime.html** and open it directly in your browser to play without a connection. The v1.0.0 sound kit is unchanged.
+[Watch the 12-second gameplay clip](https://chirpdeck.pages.dev/glow/?ref=github#demo) to hear the three-note streak and the reset after a miss.
+
+**How it was built.** Codex wrote the game code, including the timing logic, pixel landscape, Web Audio playback and procedural sound synthesis. The game uses plain JavaScript and the HTML Canvas API. The clip uses scripted taps in the same game code, with the original WAV cues synchronized to the hits.
+
+Save [Glow-Chime.html](Glow-Chime.html) and open it directly in your browser to play without a connection. The v1.0.0 sound kit is unchanged.
 
 ## Try a sound
 
