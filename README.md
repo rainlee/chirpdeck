@@ -8,6 +8,18 @@ Give a small game a consistent set of sounds without installing a synthesizer. D
 
 Need more variations? [Hear the Pocket 72 demo](https://chirpdeck.pages.dev/pocket-72/?ref=github) to compare 12 game actions in nine seconds. The separate pack has six takes per action. Its planned price is US$9. It’s available to preview only.
 
+## Score a gameplay clip with an agent
+
+[Chirpdeck SFX skill](skills/chirpdeck-sfx/SKILL.md) · [Hear the 1.6-second example](https://raw.githubusercontent.com/rainlee/chirpdeck/main/examples/jump-pass.wav)
+
+A jump, three rising pickups, a landing and a win. Give your coding agent the event times, or run this command from a checkout with Python 3.9+. It works offline with no dependencies.
+
+```sh
+python3 skills/chirpdeck-sfx/scripts/render.py --out jump-pass hop@0 coin@180 coin+4@345 coin+7@510 land@690 win@910
+```
+
+Open `jump-pass/preview.wav` to hear the timing. Use the individual WAVs in your game and keep `events.csv` for the timing sheet. You can change the pitch without moving the cue boundaries. The skill has eight procedural recipes. For the twelve editor sounds, see the [free WAV catalog](https://chirpdeck.pages.dev/sounds/v1/catalog.json).
+
 ## Make a three-note pickup
 
 [Open the coin preset](https://chirpdeck.pages.dev/?ref=github#0,0,80,25) and choose **3 pitches**. Listen to **Repeat**, then **Rising**. Pick a step of 1, 2 or 4 semitones. **Save 3 WAVs** downloads a ZIP with low, mid and high notes, their settings and usage terms. Keep the low note for a single pickup and play the other two when the player collects a streak.
