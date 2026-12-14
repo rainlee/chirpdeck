@@ -2,7 +2,7 @@
 
 # Chirpdeck · Game Jam Kit
 
-[Play in your browser](https://chirpdeck.pages.dev/?ref=github) · [Download the kit](https://github.com/rainlee/chirpdeck/archive/refs/heads/main.zip) · [Browse the WAVs](sfx/)
+[Play in your browser](https://chirpdeck.pages.dev/?ref=github) · [Download the kit](https://github.com/rainlee/chirpdeck/releases/download/v1.0.0/Chirpdeck-Game-Jam-Kit-v1.zip) · [Browse the WAVs](sfx/)
 
 Give a small game a consistent set of sounds without installing a synthesizer. Drop the WAVs into your asset folder or open **Chirpdeck.html** from the extracted ZIP to make changes offline. The editor runs locally and makes no network requests.
 
