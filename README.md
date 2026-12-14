@@ -1,0 +1,32 @@
+![Chirpdeck game jam kit. Twelve sounds and an offline editor.](cover.svg)
+
+# Chirpdeck · Game Jam Kit
+
+[Play in your browser](https://chirpdeck.pages.dev/?ref=github) · [Download the kit](https://github.com/rainlee/chirpdeck/archive/refs/heads/main.zip) · [Browse the WAVs](sfx/)
+
+Give a small game a consistent set of sounds without installing a synthesizer. Drop the WAVs into your asset folder or open **Chirpdeck.html** from the extracted ZIP to make changes offline. The editor runs locally and makes no network requests.
+
+## Try a sound
+
+| Event | Files | Open a preset |
+| --- | --- | --- |
+| Pickups | coin-soft, coin-mid, coin-high | [Coin](https://chirpdeck.pages.dev/?ref=github#0,0,80,25) |
+| Menu | button-in, button-out, menu-open | [Open](https://chirpdeck.pages.dev/?ref=github#1,2,83,45) |
+| Movement and feedback | hop, heal, hint | [Hop](https://chirpdeck.pages.dev/?ref=github#2,1,80,25) |
+| Progress | unlock, invalid, stage-clear | [Stage clear](https://chirpdeck.pages.dev/?ref=github#11,0,95,45) |
+
+The three coin cues share their timing and brightness. Play them in ascending order for a streak, or alternate between them so a row of coins feels less repetitive.
+
+## Make a variation
+
+1. In the editor, tap any pad. You can also use 1–6 and Q, W, E, R, T, Y.
+2. Move Pitch by two semitones or shorten Length to 80%. Press Play to check your edit.
+3. Choose **Download WAV**. The volume slider only affects the preview.
+
+Each WAV is 48 kHz, 16-bit mono PCM. [presets.csv](presets.csv) lists the exact settings, duration, an editor link and SHA-256 for each file. The online editor supports sharing a sound as a link.
+
+## Usage
+
+You can include the twelve WAVs and your own editor exports in personal or commercial games, apps and videos. Credit is optional. Please link here instead of repackaging the sounds for distribution as an audio library.
+
+The sounds are synthesized from oscillators, envelopes and deterministic noise. The editor and sound recipes were built with AI assistance. The offline file includes the dependency notices.

@@ -1,0 +1,13 @@
+file,pad,pitch_semitones,length_percent,brightness_percent,milliseconds,edit_url,sha256
+sfx/coin-soft.wav,Coin,-2,80,25,290,"https://chirpdeck.pages.dev/?ref=github#0,-2,80,25",2a05ec50a843bb5a8dddffa46ccfa66ce1bc0de9e5dde6bbffa85f33c63dad93
+sfx/coin-mid.wav,Coin,0,80,25,290,"https://chirpdeck.pages.dev/?ref=github#0,0,80,25",43fed4b51357fba53ad94eb5071161a91d1beab0152a801ef8c0d639569c99a2
+sfx/coin-high.wav,Coin,2,80,25,290,"https://chirpdeck.pages.dev/?ref=github#0,2,80,25",08e258a98d21d061e4977eb27b5ba91b9bc4ccad06f69400f891912dbff8ffe4
+sfx/button-in.wav,Click,-2,84,33,53,"https://chirpdeck.pages.dev/?ref=github#6,-2,84,33",9780e4973dd599f391ff175d5bf94e893ca2e5425ab750ff5e890f51a1c5bd72
+sfx/button-out.wav,Switch,0,78,29,130,"https://chirpdeck.pages.dev/?ref=github#7,0,78,29",031b368b6d8433245497068af56ff35eea645650ae0b75c22177d57869eeaf5b
+sfx/menu-open.wav,Bubble,2,83,45,199,"https://chirpdeck.pages.dev/?ref=github#1,2,83,45",712f15745b5052f6a0d0079613e34fb8825f83d9af8a79f2ef479cb088209271
+sfx/hop.wav,Jump,1,80,25,248,"https://chirpdeck.pages.dev/?ref=github#2,1,80,25",39d0039aa180bcd09e4f2bfbb062707ead92f72ae93898c0d98013efe679e23c
+sfx/heal.wav,Heart,0,92,28,464,"https://chirpdeck.pages.dev/?ref=github#3,0,92,28",40850d5cda2a08ba7ceb7326f6bf3a5f7f11824c3fa70f70d9c82f754c8f2eff
+sfx/hint.wav,Message,-1,74,19,367,"https://chirpdeck.pages.dev/?ref=github#8,-1,74,19",e2b0fb6ccf2db91d319695881dd7200f217f8bdcb6abfbe1ad9e7bdfbd6f4592
+sfx/unlock.wav,Unlock,-2,80,34,423,"https://chirpdeck.pages.dev/?ref=github#9,-2,80,34",7c1e96e3dfc05acb7ebc1bd861331224946237218060260625e55fccbc7d36c8
+sfx/invalid.wav,Error,-1,78,26,216,"https://chirpdeck.pages.dev/?ref=github#10,-1,78,26",c90767317614d958bc7fb01ca40d77d25e2cbb0cd39a68f702f20d774a1bb59b
+sfx/stage-clear.wav,Level up,0,95,45,811,"https://chirpdeck.pages.dev/?ref=github#11,0,95,45",d5888d113206a33c97034210cc4bc396f4538d2e98a920af70539f21254dcbe8
