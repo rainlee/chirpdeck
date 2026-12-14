@@ -8,6 +8,16 @@ Give a small game a consistent set of sounds without installing a synthesizer. D
 
 Need more variations? [Hear the Pocket 72 demo](https://chirpdeck.pages.dev/pocket-72/?ref=github) to compare 12 game actions in nine seconds. The separate pack has six takes per action. Its planned price is US$9. It’s available to preview only.
 
+## Add sounds to a JavaScript game
+
+[Try the 12 sounds and copy a working example](https://chirpdeck.pages.dev/web-audio/?ref=github) · [API guide and source](web-audio/)
+
+Use one 4.5 kB module to play the free cues without downloading WAV files. Call the player on the first click to start audio. For a run of pickups, alternate the three coin notes. A shared volume control and a four-voice limit keep overlapping sounds manageable. [Download the npm archive](https://chirpdeck.pages.dev/web-audio/chirpdeck-game-audio-1.0.1.tgz) into your project folder before running this command.
+
+```sh
+npm install ./chirpdeck-game-audio-1.0.1.tgz
+```
+
 ## Play Glow Chime
 
 [Play the 20-second game](https://chirpdeck.pages.dev/glow/?ref=github) · [Download the offline game](https://github.com/rainlee/chirpdeck/raw/refs/heads/main/Glow-Chime.html)

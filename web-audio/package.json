@@ -1,0 +1,25 @@
+{
+  "name": "@chirpdeck/game-audio",
+  "version": "1.0.1",
+  "type": "module",
+  "description": "Twelve procedural Web Audio cues for browser games, with a shared volume control and limited simultaneous voices.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./chirpdeck.js"
+    }
+  },
+  "files": [
+    "chirpdeck.js",
+    "index.d.ts"
+  ],
+  "types": "./index.d.ts",
+  "homepage": "https://chirpdeck.pages.dev/web-audio/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rainlee/chirpdeck.git",
+    "directory": "web-audio"
+  },
+  "license": "SEE LICENSE IN README.md",
+  "private": true
+}
