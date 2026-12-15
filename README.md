@@ -10,7 +10,9 @@ Give a small game a consistent set of sounds without installing a synthesizer. D
 
 [Open Type Track in your browser](https://chirpdeck-type.pages.dev/?ref=github). Enter a line, set its duration, then download the WAV and SRT. Place both at the same time in your editor. Each visible character gets a keystroke. Spaces stay quiet.
 
-Try the three built-in sounds or import [button-in.wav](sfx/button-in.wav) from this kit. The tool is free, runs locally and was built with AI assistance. It counts actions without uploading your text or audio.
+Try the three built-in sounds or import [button-in.wav](sfx/button-in.wav) from this kit. The tool is free, runs locally and was built with AI assistance. The web version counts actions without uploading your text or audio.
+
+[Download the offline ZIP](https://github.com/rainlee/chirpdeck/raw/refs/heads/main/type-track/Type-Track.zip) · [View the source](type-track/Type-Track.html). Extract the single HTML file and open it in a browser. The offline edition has no analytics.
 
 [Browse 72 sounds by duration](pocket-72/) · [Compare six coin pickups](https://chirpdeck.pages.dev/?audition=0&ref=github) · [Try six menu clicks](https://chirpdeck.pages.dev/?audition=6&ref=github) · [Hear all 12 game actions in nine seconds](https://chirpdeck.pages.dev/pocket-72/?ref=github)
 

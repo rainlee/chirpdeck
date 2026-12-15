@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type Track · Free typing sound effect generator with synced subtitles</title>
+<meta name="description" content="Turn text into timed typing sounds. Match a video duration, preview the keystrokes and download a 48 kHz WAV with matching SRT subtitles. Free, in your browser.">
+<link rel="canonical" href="https://chirpdeck-type.pages.dev/">
+<style>*{box-sizing:border-box}
+:root{--ink:#2d2340;--green:#dbfa86;--lilac:#cab4ff;--edge:#dcd6e5;color:var(--ink);background:#f7f6f2;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0 auto;width:min(1020px,92%)}
+header,.row,.brand,.actions,.pack{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--edge)}
+.brand{font-weight:780;letter-spacing:-.8px;font-size:21px;gap:9px}
+button,a,select,textarea{color:inherit;font:inherit}
+button,a{font-size:14px;font-weight:680;cursor:pointer;background:none;border:0;text-decoration:none;padding:0;transition:filter .15s}
+button:hover,a:hover{filter:brightness(.91);text-decoration:underline}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #8e60ef;outline-offset:3px}
+h1{font-size:clamp(46px,6vw,70px);line-height:1;letter-spacing:-.062em;margin:36px 0 9px}
+h1 span{color:#8760d1}
+p{margin:0}.intro{font-size:18px;color:#645d72;margin-bottom:25px}
+.desk{display:grid;grid-template-columns:45% 55%;overflow:hidden;border-radius:23px;background:white;box-shadow:0 4px 22px #2d23400c;border:1px solid var(--edge)}
+.edit,.monitor{padding:30px}
+label{font-size:14px;font-weight:670}
+output,.mono,footer{font:13px/1.5 ui-monospace,monospace}
+#chars,footer{color:#72697d}
+#dur{font-weight:bold;color:#6d44b6}
+textarea,select{width:100%;background:#faf9fc;border:1px solid var(--edge);border-radius:10px;padding:11px}
+textarea{font-size:17px;line-height:1.45;resize:vertical;margin:9px 0 14px;min-height:85px}
+input[type=range]{margin:12px 0 20px;width:100%;accent-color:#7445ca;cursor:pointer}
+.opts label{width:50%;min-width:0}select{margin-top:7px;font-size:15px;font-weight:500}
+#pick{color:#6c43b5;margin-top:15px}#status{font-size:13px;margin-top:5px}
+.monitor{background:var(--ink);color:white;display:flex;flex-direction:column;gap:17px}
+.mono{font-size:12px;color:#e3d7fa;letter-spacing:.04em}
+i{background:var(--green);width:7px;height:7px;display:inline-block;border-radius:50%;margin-right:5px}
+.screen{flex:1;min-height:88px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 clamp(21px,2.2vw,28px)/1.32 ui-monospace,monospace;letter-spacing:-.04em;align-content:center}
+.screen b{display:inline-block;width:.42em;height:1em;background:var(--green);vertical-align:-.11em;margin-left:3px}
+.wave{height:74px;position:relative;background:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:23px 23px}
+canvas{width:100%;height:100%}#cursor{position:absolute;top:0;bottom:0;left:0;background:var(--green);width:2px}
+#play,.exports button,.actions>*{border-radius:10px;padding:12px 17px;text-align:center;white-space:nowrap}
+#play{background:var(--lilac);color:var(--ink);min-width:108px}
+.exports button{font-size:15px;flex:1;border:1px solid #776a8a}
+#wav{background:var(--green);color:var(--ink);border-color:var(--green);flex:1.5}
+.pack{padding:23px;background:#efe9fc;border-radius:18px;gap:20px;margin:21px 0 24px}
+.tile{background:var(--ink);color:var(--green);font-size:33px;font-weight:900;letter-spacing:-2px;min-width:62px;line-height:62px;text-align:center;border-radius:12px;transform:rotate(-6deg)}
+h2{font-size:19px;letter-spacing:-.5px;line-height:1.2;margin:0 0 5px}
+.pack p,details p,footer{font-size:14px;color:#645d72}
+.actions>*{border:1px solid #bba9dc}.actions a{background:var(--ink);color:white;border-color:transparent}
+details{padding:14px 0;border-bottom:1px solid var(--edge)}
+summary{cursor:pointer;font-weight:600}details p{margin:12px 0;max-width:78ch}
+footer{font:12px/1.6 -apple-system,sans-serif;padding:28px 0 45px}
+@media(max-width:850px){.pack{flex-wrap:wrap}.pack div:nth-child(2){flex:1}.actions{width:100%;justify-content:flex-end}.edit,.monitor{padding:20px}.exports button{padding:13px 8px}}
+@media(max-width:690px){.desk{grid-template-columns:100%}header{padding:13px 0}h1{margin:20px 0 6px}.intro{font-size:16px;margin-bottom:16px}textarea{height:76px;min-height:70px;margin:6px 0}input[type=range]{margin:7px 0 11px}.monitor{gap:12px}.wave{height:52px}.screen{min-height:68px}.actions{justify-content:space-between;gap:6px}.actions>*{padding:12px 8px;flex:1}.pack{padding:16px;gap:12px}.tile{display:none}select{font-size:16px;padding:9px 5px}.mono{font-size:11px}.exports button{font-size:14px}}
+</style>
+
+</head>
+<body>
+<header><div class="brand"> Chirpdeck</div><a href="https://chirpdeck-type.pages.dev/?ref=github" target="_blank" rel="noopener">Open web version ↗</a></header>
+<main>
+<h1>Type Track<span>.</span></h1>
+<p class="intro">Turn text into typing sounds. Download a WAV and subtitles that play in sync.</p>
+<section class="desk" aria-label="Typing sound generator">
+<div class="edit">
+<div class="row"><label for="words">Your text</label><output id="chars"></output></div>
+<textarea id="words" rows="3" maxlength="200" spellcheck="false" placeholder="Type a line to hear it…">The last train leaves at midnight.</textarea>
+<div class="row"><label for="length">Clip length</label><output id="dur" for="length">4.0 s</output></div>
+<input id="length" type="range" min="1" max="30" step="0.1" value="4">
+<div class="row opts"><label for="voice">Sound<select id="voice"><option value="mechanical">Mechanical</option><option value="soft">Soft keys</option><option value="blip">Synth blip</option><option value="own">Custom WAV…</option></select></label>
+<label for="pace">Timing<select id="pace"><option value="human">Natural</option><option value="even">Even</option></select></label></div>
+<button id="pick">+ Use your own WAV</button><input id="file" type="file" accept=".wav,audio/wav" hidden>
+<p id="status" role="status"></p>
+</div>
+<div class="monitor">
+<div class="row mono"><span><i></i> PREVIEW</span><span id="time">0.00 / 4.00 s</span></div>
+<div class="screen"><span id="typed" dir="auto"></span><b></b></div>
+<div class="wave"><canvas aria-label="Keystroke waveform"></canvas><div id="cursor"></div></div>
+<div class="row playrow"><button id="play">▶ &nbsp;Play</button><span id="hits" class="mono"></span></div>
+<div class="row exports"><button id="wav">↓ &nbsp;Download WAV</button><button id="srt">↓ &nbsp;Get SRT</button></div>
+</div>
+</section>
+<section class="pack">
+<div class="tile" aria-hidden="true">72</div>
+<div><h2>More sounds for your edit</h2><p>Pocket 72 includes 72 WAVs, from short clicks to message chimes. Import a click above or use the sounds in commercial videos. One license per person.</p></div>
+<div class="actions"><a href="https://sparkfarm.itch.io/pocket-72" id="shop" target="_blank" rel="noopener">Pocket 72 · $9 ↗</a></div>
+
+</section>
+<details><summary>How do I line up the sounds and text in my video editor?</summary>
+<p>Download both files after your final edit. Put the WAV and the SRT on separate tracks at the same start time. Each subtitle replaces the last with one more character. Choose a left-aligned monospace font and a short line to avoid text shifting. Some editors round cues to whole frames. If letters skip, increase the clip length.</p>
+<p>Natural timing pauses after punctuation. Even timing gives each character the same amount of time. Spaces take time but stay silent. The last sound fades at the clip boundary. If you already have a text animation, its timing may differ. For a precise match use the supplied SRT.</p></details>
+<details><summary>Can I use the audio for free?</summary><p>Yes. You may use audio rendered with the three built-in presets in personal and commercial projects, without credit. For imported files, follow the original license. The optional paid pack is sold separately on itch.io.</p></details>
+<footer>Text and audio stay on this device. Offline edition. Only external links require an internet connection. Built with AI assistance.</footer>
+</main>
+<script>'use strict';
+const $=id=>document.getElementById(id), rate=48000;
+const words=$('words'),voice=$('voice'),lengthInput=$('length'),pace=$('pace'),canvas=document.querySelector('canvas');
+let ctx,custom=null,buffer=null,events=[],player=null,frame,selected='mechanical',loading=false;
+function synth(name){
+ const length=name==='blip'?.066:name==='soft'?.045:.085;
+ const a=new Float32Array(rate*length);
+ let seed=311,low=0;
+ for(let i=0;i<a.length;i++){
+   const t=i/rate,noise=(seed=seed*16807%2147483647)/1073741824-1;
+   low+=.24*(noise-low);
+   const sine=f=>Math.sin(t*2*Math.PI*f);
+   const release=Math.max(0,t-.027);
+   a[i]=Math.min(1,t*5000)*(
+     name==='mechanical'?(noise*.5+sine(1830)*.24)*Math.exp(-t*420)
+         +(.6*sine(334)+.19*sine(724)+.15*low)*Math.exp(-t*118)
+         +(t>.027?.28*(noise+sine(1230))*Math.exp(-release*290):0):
+     name==='soft'?(.67*sine(205)+low*.41+.25*sine(670))*Math.exp(-t*155):
+     (.56*sine(880)+.13*sine(1320))*Math.exp(-t*61));
+ }
+ return a;
+}
+function refresh(){
+ stop();
+ const line=words.value.replace(/\s+/gu,' ').trim();
+ const chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(line)].map(x=>x.segment):Array.from(line);
+ const ms=Math.round(+lengthInput.value*1000);
+ $('chars').textContent=chars.length+' characters';
+ $('dur').textContent=(ms/1000).toFixed(1)+' s';
+ const weights=chars.map((ch,i)=>pace.value==='even'?1:/[,.?!:;。！？，]/u.test(ch)?2.45:ch===' '?.95:.82+.37*Math.abs(Math.sin(i*24.83)));
+ let sum=0,total=weights.reduce((a,b)=>a+b,0);
+ events=chars.map((ch,i)=>{
+   const start=Math.round(ms*sum/total);
+   sum+=weights[i];
+   return {start,end:Math.round(ms*sum/total),ch,label:chars.slice(0,i+1).join('')};
+ });
+ buffer=new Float32Array(ms*48);
+ const sample=voice.value==='own'?custom:synth(voice.value);
+ const hits=events.filter(e=>e.ch!==' ');
+ hits.forEach(({start},i)=>{
+   const offset=start*48;
+   const pitch=voice.value==='own'?1:1+.034*Math.sin(7*i);
+   const n=Math.min(buffer.length-offset,Math.floor(sample.length/pitch));
+   const gain=.75+.09*Math.sin(i*42);
+   for(let j=0;j<n;j++)buffer[offset+j]+=gain*sample[Math.floor(j*pitch)]*Math.min(1,(n-j)/120);
+ });
+ let peak=.01;for(const x of buffer)peak=Math.max(peak,Math.abs(x));
+ const scale=.84/peak;
+ for(let i=0;i<buffer.length;i++)buffer[i]*=scale;
+ $('hits').textContent=hits.length+' keys · 48 kHz';
+ $('typed').textContent=line||'…';
+ $('status').textContent=!line?'Enter a line of text to start.':events.some(e=>e.end-e.start<42)?'For smoother subtitles at 24 fps, increase the length.':'';
+ for(const id of ['play','wav','srt'])$(id).disabled=!line||loading;
+ draw();progress(0);
+}
+function draw(){
+ const box=canvas.getBoundingClientRect();
+ const w=canvas.width=Math.round(box.width*2),h=canvas.height=Math.round(box.height*2);
+ const g=canvas.getContext('2d');g.fillStyle='#cbb5ff';
+ for(let i=0;i<w;i+=6){
+   let peak=0;
+   for(let j=Math.floor(i/w*buffer.length);j<Math.min(buffer.length,(i+6)/w*buffer.length);j++)peak=Math.max(peak,Math.abs(buffer[j]));
+   const size=Math.max(2,Math.pow(peak,.62)*h);
+   g.fillRect(i,(h-size)/2,3.6,size);
+ }
+}
+function progress(ms){
+ const total=buffer.length/48;
+ $('time').textContent=(ms/1000).toFixed(2)+' / '+(total/1000).toFixed(2)+' s';
+ $('cursor').style.left=ms/total*100+'%';
+}
+function audio(){return ctx??=new AudioContext({sampleRate:rate})}
+function stop(){
+ cancelAnimationFrame(frame);
+ $('typed').parentElement.style.minHeight='';
+ if(player){player.onended=null;player.stop();player=null;}
+ $('play').textContent='▶  Play';
+ if(buffer){progress(0);$('typed').textContent=events.at(-1)?.label||'…';}
+}
+$('play').onclick=async()=>{
+ if(player){stop();return}
+
+ try{
+   const ac=audio();await ac.resume();stop();
+   const sound=ac.createBuffer(1,buffer.length,rate);sound.copyToChannel(buffer,0);
+   player=ac.createBufferSource();player.buffer=sound;player.connect(ac.destination);
+   $('typed').parentElement.style.minHeight=$('typed').parentElement.offsetHeight+'px';
+   const start=ac.currentTime;
+   player.onended=()=>{stop();progress(buffer.length/48)};
+   player.start(start);$('play').textContent='■  Stop';
+   const tick=()=>{
+     const ms=Math.min(buffer.length/48,(ac.currentTime-start)*1000);
+     $('typed').textContent=events.find(e=>e.end>ms)?.label||events.at(-1).label;
+     progress(ms);frame=requestAnimationFrame(tick);
+   };
+   tick();
+ }catch{stop();$('status').textContent='Playback unavailable. You can still export your track.'}
+};
+function pcm(data){
+ const raw=new ArrayBuffer(44+data.length*2),view=new DataView(raw);
+ function put(i,s){for(const c of s)view.setUint8(i++,c.charCodeAt(0))}
+ const int=(i,n)=>view.setUint32(i,n,true),short=(i,n)=>view.setInt16(i,n,true);
+ put(0,'RIFF');int(4,36+data.length*2);put(8,'WAVEfmt ');int(16,16);short(20,1);short(22,1);
+ int(24,rate);int(28,2*rate);short(32,2);short(34,16);put(36,'data');int(40,data.length*2);
+ data.forEach((x,i)=>short(44+2*i,Math.round(x*32767)));
+ return raw;
+}
+function stamp(ms){return '00:00:'+String(Math.floor(ms/1000)).padStart(2,'0')+','+String(ms%1000).padStart(3,'0')}
+function captions(){
+ const lines=events.filter(e=>e.ch!==' ');
+ return lines.map((e,i)=>(i+1)+'\r\n'+stamp(e.start)+' --> '+stamp(lines[i+1]?.start??e.end)+'\r\n'+e.label.replaceAll('<','&lt;').replaceAll('>','&gt;')+'\r\n\r\n').join('');
+}
+function download(ext,data,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));
+ a.download='typing-'+buffer.length/48+'ms.'+ext;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+$('wav').onclick=()=>download('wav',pcm(buffer),'audio/wav');
+$('srt').onclick=()=>download('srt',captions(),'application/x-subrip;charset=utf-8');
+$('pick').onclick=()=>$('file').click();
+voice.onchange=()=>{
+ if(voice.value==='own'&&!custom){voice.value=selected;$('file').click();return}
+ selected=voice.value;refresh();
+};
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ $('file').value='';stop();loading=true;voice.disabled=$('pick').disabled=true;refresh();
+ let message='';
+ try{
+   if(f.size>2000000)throw Error();
+   const bytes=await f.arrayBuffer();
+   if(String.fromCharCode(...new Uint8Array(bytes,8,4))!=='WAVE')throw Error();
+   const sound=await new OfflineAudioContext(1,1,rate).decodeAudioData(bytes);
+   if(sound.duration>2)throw Error();
+   const temp=new Float32Array(sound.length);
+   for(let ch=0;ch<sound.numberOfChannels;ch++)sound.getChannelData(ch).forEach((x,i)=>temp[i]+=x/sound.numberOfChannels);
+   if(!temp.some(x=>Math.abs(x)>.0001)||!temp.every(Number.isFinite))throw Error();
+   custom=temp;selected=voice.value='own';$('pick').textContent='Change custom WAV';
+ }catch{message='Choose a short, audible WAV up to 2 seconds and 2 MB.'}
+ finally{loading=false;voice.disabled=$('pick').disabled=false;refresh();if(message)$('status').textContent=message;}
+};
+for(const node of [words,pace,lengthInput])node.oninput=refresh;
+refresh();new ResizeObserver(draw).observe(canvas);
+</script></body></html>
