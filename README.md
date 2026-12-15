@@ -60,6 +60,16 @@ Use one 4.5 kB module to play the free cues without downloading WAV files. Call 
 npm install ./chirpdeck-game-audio-1.0.1.tgz
 ```
 
+## Play Tideletter
+
+[Start a voyage](https://chirpdeck.pages.dev/tideletter/?ref=github) · [Try the daily chart](https://chirpdeck.pages.dev/tideletter/?daily=1&ref=github) · [Save the offline game](Tideletter.html)
+
+Guide a mail boat to the lighthouse. Pick up every letter exactly once. You can drag, tap, or use the arrow keys. Try all 24 voyages or compare the same UTC daily puzzle with a friend.
+
+[![Tideletter playing on the Honey Cove chart](tideletter-card.png)](https://chirpdeck.pages.dev/tideletter/?ref=github)
+
+This AI-assisted browser game uses a different set of synthesized chimes from the free sound kit. Puzzles and audio work offline.
+
 ## Play Glow Chime
 
 [Play the 20-second game](https://chirpdeck.pages.dev/glow/?ref=github) · [Play on AI Arcade](https://aiarcade.games/play/glow-chime-kwrhlk) · [Download the offline game](https://github.com/rainlee/chirpdeck/raw/refs/heads/main/Glow-Chime.html)
