@@ -8,6 +8,8 @@ Give a small game a consistent set of sounds without installing a synthesizer. D
 
 ### Add typing sounds to a caption
 
+[Compare a 3-second title with a 6-second take](https://github.com/rainlee/chirpdeck/releases/tag/type-track-timing-1). Download both WAV and SRT pairs to try the timing in your editor.
+
 [Open Type Track in your browser](https://chirpdeck-type.pages.dev/?ref=github). Enter a line, set its duration, then download the WAV and SRT. Place both at the same time in your editor. Each visible character gets a keystroke. Spaces stay quiet.
 
 Try the three built-in sounds or import [button-in.wav](sfx/button-in.wav) from this kit. The tool is free, runs locally and was built with AI assistance. The web version counts actions without uploading your text or audio.
