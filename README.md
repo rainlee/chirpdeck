@@ -8,7 +8,7 @@ Give a small game a consistent set of sounds without installing a synthesizer. D
 
 [Browse 72 sounds by duration](pocket-72/) · [Compare six coin pickups](https://chirpdeck.pages.dev/?audition=0&ref=github) · [Try six menu clicks](https://chirpdeck.pages.dev/?audition=6&ref=github) · [Hear all 12 game actions in nine seconds](https://chirpdeck.pages.dev/pocket-72/?ref=github)
 
-Choose **Play all six** to compare timing and tone, or tap one variation to hear it alone. These previews are from Pocket 72, a separate pack of 72 WAVs. The planned price is US$9. You can request availability and license details now. Sales haven’t opened yet.
+Choose **Play all six** to compare timing and tone, or tap one variation to hear it alone. These previews are from Pocket 72, a separate pack of 72 WAVs. [Buy Pocket 72 on itch.io · US$9](https://sparkfarm.itch.io/pocket-72). One person can use and modify the sounds in unlimited personal and commercial games, apps and videos. No credit required.
 
 ## Godot 4 · AudioStreamRandomizer
 

@@ -4,7 +4,7 @@
 
 Need a click shorter than 50 ms? Choose **Click** below and tap **Tiny**. For a reward that rings out for more than a second, try **Level up → Glass**.
 
-Select a row to open that sound in your browser. Press **Play all six** or tap a single variation. These are listening previews for a separate collection, made with code and AI assistance. Sales have not opened.
+Select a row to open that sound in your browser. Press **Play all six** or tap a single variation. These are listening previews for a separate collection, made with code and AI assistance. [Get the full pack on itch.io · US$9](https://sparkfarm.itch.io/pocket-72).
 
 ## Pick by duration
 
@@ -55,4 +55,6 @@ The first two notes in Candy are close together. Listen for the longer tail in G
 
 Pocket 72 contains 72 mono 48 kHz, 16-bit PCM WAVs, a CSV index and 12 Godot 4 AudioStreamRandomizer resources. Each resource references all six variations for one action. Only the WAVs are needed in other engines.
 
-**Planned price · US$9.** [Request availability and license details](https://chirpdeck.pages.dev/pocket-72/?ref=github#interest). This sends an inquiry only. No payment or reservation.
+**[Buy Pocket 72 · US$9](https://sparkfarm.itch.io/pocket-72)** · [License details and questions](https://chirpdeck.pages.dev/pocket-72/?ref=github#interest)
+
+One person may use and modify the assets in unlimited personal and commercial games, apps and videos. Credit is optional. Distribute finished projects with the assets embedded. Do not share source files or redistribute the assets separately, even if modified.

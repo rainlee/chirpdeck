@@ -14,7 +14,7 @@ Open Preview.html locally or use the browser tool. Select 2–64 WAVs from one f
 
 Both modes were checked with Godot 4.4.1, including nested folders and filenames with spaces. The browser demonstrates playback modes, not Godot’s exact random sequence. Godot must be able to import each WAV.
 
-[Compare six coin variations from Pocket 72](https://chirpdeck.pages.dev/?audition=0&ref=godot). The separate collection is preview-only. All the files needed for this free kit are included.
+[Compare six coin variations from Pocket 72](https://chirpdeck.pages.dev/?audition=0&ref=godot). [Buy the separate collection on itch.io · US$9](https://sparkfarm.itch.io/pocket-72) for 72 WAVs and 12 ready-made Godot sound pools. All the files needed for this free kit are included.
 
 ## Usage
 
