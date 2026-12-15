@@ -10,6 +10,10 @@ Give a small game a consistent set of sounds without installing a synthesizer. D
 
 Choose **Play all six** to compare timing and tone, or tap one variation to hear it alone. These previews are from Pocket 72, a separate pack of 72 WAVs. [Buy Pocket 72 on itch.io · US$9](https://sparkfarm.itch.io/pocket-72). One person can use and modify the sounds in unlimited personal and commercial games, apps and videos. No credit required.
 
+[![A fox catches a row of gold coins. Play a ten-second sound comparison.](pocket-72/coin-run.jpg)](https://chirpdeck.pages.dev/pocket-72/?ref=ghrun#coin-run)
+
+[Hear a coin streak at game speed](https://chirpdeck.pages.dev/pocket-72/?ref=ghrun#coin-run) · At four pickups a second, a 196 ms chime leaves a brief gap. A 565 ms chime overlaps the next two. The same run plays twice so you can listen for that difference.
+
 ## Godot 4 · AudioStreamRandomizer
 
 [Build a WAV pool](https://chirpdeck.pages.dev/godot/?ref=github) · [Download the free ZIP](https://chirpdeck.pages.dev/godot/Chirpdeck-Godot-Coins-1.0.zip) · [Setup guide](godot/)

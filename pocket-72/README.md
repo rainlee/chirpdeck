@@ -1,6 +1,6 @@
 # Pocket 72 · Game sound effect previews
 
-[Hear 12 actions in nine seconds](https://chirpdeck.pages.dev/pocket-72/?ref=github) · [Watch the 30-second comparison](https://chirpdeck.pages.dev/pocket-72/?ref=github#compare)
+[Hear a coin streak at game speed](https://chirpdeck.pages.dev/pocket-72/?ref=ghrun#coin-run) · [Hear 12 actions in nine seconds](https://chirpdeck.pages.dev/pocket-72/?ref=github) · [Watch the 30-second comparison](https://chirpdeck.pages.dev/pocket-72/?ref=github#compare)
 
 Need a click shorter than 50 ms? Choose **Click** below and tap **Tiny**. For a reward that rings out for more than a second, try **Level up → Glass**.
 
