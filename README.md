@@ -6,7 +6,7 @@
 
 Give a small game a consistent set of sounds without installing a synthesizer. Drop the WAVs into your asset folder or open **Chirpdeck.html** from the extracted ZIP to make changes offline. The editor runs locally and makes no network requests.
 
-[Compare six coin pickups](https://chirpdeck.pages.dev/?audition=0&ref=github) · [Try six menu clicks](https://chirpdeck.pages.dev/?audition=6&ref=github) · [Hear all 12 game actions in nine seconds](https://chirpdeck.pages.dev/pocket-72/?ref=github)
+[Browse 72 sounds by duration](pocket-72/) · [Compare six coin pickups](https://chirpdeck.pages.dev/?audition=0&ref=github) · [Try six menu clicks](https://chirpdeck.pages.dev/?audition=6&ref=github) · [Hear all 12 game actions in nine seconds](https://chirpdeck.pages.dev/pocket-72/?ref=github)
 
 Choose **Play all six** to compare timing and tone, or tap one variation to hear it alone. These previews are from Pocket 72, a separate pack of 72 WAVs. The planned price is US$9. You can request availability and license details now. Sales haven’t opened yet.
 
@@ -58,7 +58,7 @@ npm install ./chirpdeck-game-audio-1.0.1.tgz
 
 ## Play Glow Chime
 
-[Play the 20-second game](https://chirpdeck.pages.dev/glow/?ref=github) · [Download the offline game](https://github.com/rainlee/chirpdeck/raw/refs/heads/main/Glow-Chime.html)
+[Play the 20-second game](https://chirpdeck.pages.dev/glow/?ref=github) · [Play on AI Arcade](https://aiarcade.games/play/glow-chime-kwrhlk) · [Download the offline game](https://github.com/rainlee/chirpdeck/raw/refs/heads/main/Glow-Chime.html)
 
 Tap or press Space when the firefly reaches the gold arc. Three consecutive hits play the soft, mid and high coin sounds in order. The third hit earns 20 extra points. A miss resets the melody.
 
