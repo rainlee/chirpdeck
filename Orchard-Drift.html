@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orchard Drift · Catch twelve fruits | Chirpdeck</title>
+<meta name="description" content="Aim a falling fruit in the breeze and fill a moving basket. A free one-thumb physics game for mobile and desktop. No sign-up.">
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}body{background:radial-gradient(ellipse at 50% 20%,#405d52,#142f2f);display:grid;place-items:center;font:600 16px system-ui,sans-serif;color:#412c2b}
+main{position:relative;width:min(100vw,62.5vh);width:min(100vw,62.5dvh);aspect-ratio:5/8;container-type:inline-size;box-shadow:0 20px 80px #051c2577;user-select:none}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+button,a{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}button{border:0}button:focus-visible,a:focus-visible{outline:3px solid #2385a9}
+#sound,#pause{position:absolute;top:1.7%;width:11%;aspect-ratio:1;background:#fffae7db;border-radius:50%;font-size:5cqw;box-shadow:0 2px 0 #672d201c}
+#sound{right:3%}#pause{left:3%}
+section{position:absolute;inset:0;background:#2d283858;align-items:center;justify-content:center;display:flex}
+[hidden]{display:none}article{width:87%;padding:6cqw 4cqw;text-align:center;background:#fff5d9;border:1cqw double #eeb66c;border-radius:8cqw;box-shadow:0 2cqw 0 #682c2938;font-size:4cqw}
+h1{margin:2cqw 0 0;font:900 9cqw Georgia,serif;letter-spacing:-.5cqw}
+b{letter-spacing:.4cqw;color:#9e482c;font-size:3.2cqw}p{margin:3cqw 0 5cqw}
+#again{display:block;margin:0 auto 4cqw;background:#255949;color:white;padding:3cqw 8cqw;border-radius:8cqw;box-shadow:0 1cqw 0 #16342e;font-size:5cqw}
+footer{font-size:3.5cqw;line-height:2}a{display:inline-block;padding:1.5cqw}small{display:block;font-size:2.8cqw;color:#705343}#state{position:absolute;clip-path:inset(50%)}
+</style></head>
+<body><main>
+<canvas width="800" height="1280" aria-label="Orchard Drift. Drag to aim, release to drop. Or use arrows and Space. Catch twelve fruit before three misses. P pauses, M toggles music."></canvas>
+<button id="pause" aria-label="Pause">Ⅱ</button><button id="sound" aria-label="Mute sound">♫</button>
+<span id="state" role="status"></span>
+<section hidden><article><b>ORCHARD DRIFT</b><h1></h1><p></p><button id="again"></button><footer><small>Chirpdeck · Made with AI assistance</small></footer></article></section>
+</main><script>
+function track(){}
+'use strict'
+const $=s=>document.querySelector(s), board=$('canvas'), c=board.getContext('2d')
+const {sin,cos,PI,abs,min,max,hypot}=Math, clamp=(x,a,b)=>max(a,min(x,b)), tau=PI*2
+c.scale(2,2)
+let t=0, aim=200, caught=[], fly=null, misses=0, streak=0, score=0, best=0, wind=0, mode='play', begun=false, rounds=0, drops=0, sparks=[], note='', ttl=0, target=null, key=0, muted=false, audio, last=0, carry=0
+try{best=Number(localStorage.getItem('orchard-v1'))||0}catch{}
+const palette=[['#ffb256','#f44e39','#a21e35'],['#fff298','#ffb326','#e36416'],['#f3ff89','#a8cf40','#508528'],['#ffb9cb','#c55a94','#713267']]
+const seen=new Set()
+function once(k){if(!seen.has(k)){track(k);seen.add(k)}}
+function sound(f,d=.17,wait=0){
+ if(muted||!audio)return
+ const o=audio.createOscillator(),g=audio.createGain(),s=audio.currentTime+wait
+ o.type='sine';o.frequency.value=f;o.connect(g);g.connect(audio.destination)
+ g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.095,s+.009);g.gain.exponentialRampToValueAtTime(.0001,s+d)
+ o.start(s);o.stop(s+d+.01)
+}
+function unlock(){try{if(!muted){audio??=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{})}}catch{}}
+const center=time=>200+88*sin(time*.86+.03*time*sin(.15*time))
+const topY=426, floorY=513, half=92, startY=149
+function next(){return {x:aim,y:startY,vx:0,vy:0,r:[19,17,18,16,20][drops%5],kind:drops%4}}
+function launch(){
+ if(mode!=='play'||fly)return
+ unlock()
+ if(!begun){begun=true;track('start');once('first_start');if(rounds)once('first_replay')}
+ fly=next();drops++;sound(405,.09)
+}
+function report(){
+ $('#state').textContent=caught.length+' of 12 caught, '+misses+' missed. Score '+score
+}
+function show(which){
+ mode=which;target=null;key=0
+ const pause=which==='pause', win=which==='win'
+ if(!pause){
+  rounds++;track('finish');once('first_finish');if(win)track('win')
+  best=max(score,best)
+  try{localStorage.setItem('orchard-v1',best)}catch{}
+  if(win)[523,659,784,1046].forEach((n,i)=>sound(n,.36,.12*i+.2))
+ }
+ $('section').hidden=false;$('#pause').hidden=$('#sound').hidden=true
+ $('h1').textContent=pause?'Taking a break':win?'Full basket!':'Harvest over'
+ $('p').innerHTML=caught.length+' / 12 caught · '+score+' points<br>'+(pause?'Drag to aim, release to drop.':win?'Best score '+best:'Aim ahead of the basket. Best '+best)
+ $('#again').textContent=pause?'Resume':'Play again'
+ $('#again').focus({preventScroll:true})
+}
+function resume(){
+ if(mode==='play')return
+ if(mode!=='pause'){
+  aim=200;t=0;caught=[];fly=null;misses=streak=score=drops=wind=ttl=0;sparks=[];begun=false;report()
+ }
+ $('section').hidden=true;$('#pause').hidden=$('#sound').hidden=false;mode='play';last=0
+}
+$('#again').onclick=resume
+$('#pause').onclick=()=>show('pause')
+function mute(){$('#sound').blur();muted=!muted;$('#sound').textContent=muted?'×':'♫';$('#sound').ariaLabel=muted?'Enable sound':'Mute sound';unlock();sound(660)}
+$('#sound').onclick=mute
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play'&&(begun||target!==null))show('pause');last=0})
+function move(e){const b=board.getBoundingClientRect();aim=clamp(400*(e.clientX-b.left)/b.width,24,376)}
+board.onpointerdown=e=>{if(mode==='play'&&!fly&&target===null&&e.button===0){target=e.pointerId;board.setPointerCapture(target);move(e);unlock()}}
+board.onpointermove=e=>{if(e.pointerId===target)move(e)}
+board.onpointerup=e=>{if(e.pointerId===target){target=null;move(e);launch()}}
+board.onlostpointercapture=board.onpointercancel=e=>{if(target===e.pointerId)target=null}
+document.onkeydown=e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey)return
+ if(['KeyP','Escape'].includes(e.code)&&!e.repeat){if(mode==='play')show('pause');else if(mode==='pause')resume();return}
+ if(e.code==='KeyM'&&!e.repeat)mute()
+ if(e.code==='Space'||e.code==='Enter'){
+  if(document.activeElement.matches('a,button')&&document.activeElement!==$('#again'))return
+  e.preventDefault();if(!e.repeat)mode==='play'?launch():resume()
+ }
+ if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();key=e.code==='ArrowLeft'?-1:1;document.activeElement.blur()}
+}
+document.onkeyup=e=>{if(e.code.startsWith('Arrow'))key=0}
+window.onblur=()=>{key=0}
+function settle(dt){
+ for(const a of caught){a.vy+=1010*dt;a.y+=a.vy*dt;a.x+=a.vx*dt;a.vx*=.991}
+ for(let k=0;k<5;k++){
+  for(let i=0;i<caught.length;i++){
+   const a=caught[i]
+   for(let j=0;j<i;j++){
+    const b=caught[j],dx=a.x-b.x,dy=a.y-b.y,d=hypot(dx,dy)||.001
+    if(d>=a.r+b.r)continue
+    const nx=dx/d,ny=dy/d,bump=(a.r+b.r-d)*.5,imp=max(0,-.59*((a.vx-b.vx)*nx+(a.vy-b.vy)*ny))
+    a.x+=nx*bump;a.y+=ny*bump;b.x-=nx*bump;b.y-=ny*bump
+    a.vx+=imp*nx;a.vy+=imp*ny;b.vx-=imp*nx;b.vy-=imp*ny
+   }
+   if(abs(a.x)>half-a.r){a.x=Math.sign(a.x)*(half-a.r);a.vx*=-.18}
+   if(a.y>floorY-a.r){a.y=floorY-a.r;a.vy=-max(0,a.vy)*.13;a.vx*=.9}
+  }
+ }
+}
+function tick(dt){
+ t+=dt;ttl-=dt
+ if(!fly)aim=clamp(aim+key*248*dt,24,376)
+ const mid=center(t)
+ settle(dt)
+ for(let p of sparks){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=390*dt;p.life-=dt}
+ sparks=sparks.filter(p=>p.life>0)
+ if(!fly)return
+ let a=fly
+ a.x+=a.vx*dt+wind*dt*dt/2;a.vx+=wind*dt;a.y+=a.vy*dt+510*dt*dt;a.vy+=1020*dt
+ if(a.y<topY)return
+ if(!a.out&&abs(a.x-mid)<=half-a.r*.5){
+  for(let i=0;i<10;i++)sparks.push({x:a.x,y:a.y,vx:115*cos(tau*i/10),vy:90*sin(tau*i/10)-108,life:.45})
+  a.x-=mid;a.vx-=(center(t+dt)-mid)/dt;a.vy*=.48;caught.push(a)
+  streak++;const points=10+min(5,streak-1)*2;score+=points;note='+'+points+(streak>1?'   ×'+streak+' streak':'');ttl=.72
+  once('first_catch');sound([392,440,523,587,659,784,880,1046][min(streak-1,7)],.3)
+ }else{
+  if(!a.out){a.out=true;a.vx=Math.sign(a.x-mid)*max(115,abs(a.vx));a.vy*=.65}
+  if(a.y<562)return
+  misses++;streak=0;note='Miss!';ttl=.75;sound(196,.24);sound(146,.25,.1)
+ }
+ fly=null;report()
+ wind=[0,0,0,63,-72,92,-105,125,-135,153,-170,180,-132,122,-141][drops]
+ if(caught.length===12||misses===3)show(caught.length===12?'win':'lose')
+}
+function fill(color){c.fillStyle=color;c.fill()}
+function path(d,color){c.fillStyle=color;c.fill(new Path2D(d))}
+function oval(x,y,w,h,col,tilt=0){c.beginPath();c.ellipse(x,y,w,h,tilt,0,tau);fill(col)}
+function box(x,y,w,h,r,col){c.beginPath();c.roundRect(x,y,w,h,r);fill(col)}
+function text(str,x,y,n,col,font='system-ui'){c.font='bold '+n+'px '+font;c.fillStyle=col;c.textAlign='center';c.fillText(str,x,y)}
+function grad(y,h,...cols){let g=c.createLinearGradient(0,y,0,y+h);cols.forEach((a,i)=>g.addColorStop(i/(cols.length-1),a));return g}
+function tree(x,y,s){
+ c.save();c.translate(x,y);c.scale(s,s)
+ path('M-10 45L-7 -6L-32 -39L-24 -37L-3 -17L7 -63L9 -18L35 -41L19 -12L8 -3L12 45Z','#794331')
+ for(let k=0;k<9;k++){
+  let x=30*cos(k*.74),y=-52+21*sin(k*.74)
+  oval(x,y,29,31,'#234638');oval(x-3,y-8,26,28,k<5?'#38704a':'#729644')
+ }
+ for(let j=0;j<34;j++){
+  let x=sin(j*47)*45,y=-54+sin(j*13)*32
+  oval(x,y,7,3,j%2?'#9fb447':'#22563f',j)
+  if(j%3===0){oval(x,y+6,5,5,'#d96328');oval(x-1,y+4,4,3,'#ffb538')}
+ }
+ c.restore()
+}
+function landscape(){
+ box(0,0,400,640,0,grad(0,440,'#68c5c0','#ffdf9e','#ffab77','#fb9360'))
+ oval(285,250,84,84,'#ffe79d52');oval(285,250,63,63,'#ffeaa76b');oval(285,250,49,49,'#fff2ba')
+ for(let k=0;k<5;k++){
+  let x=[7,342,89,364,3][k]+sin(t*.13+k)*12,y=[176,114,261,196,83][k]
+  for(let i=0;i<6;i++)oval(x-54+17*i,y-5*sin(i),29-i,4+12*sin(i*.6),'#fff6d492')
+ }
+ path('M0 253Q48 267 121 326Q224 305 335 274Q385 254 400 255V400H0Z','#db8766')
+ path('M0 303Q90 266 264 352L400 300V440H0Z','#ba7358')
+ path('M0 380Q296 257 400 300V500H0Z','#b5ad50')
+ for(let k=0;k<7;k++)oval(36+k*10,309+sin(k)*4,6,12+(k*7%15),'#657549')
+ c.save();c.translate(304,267)
+ path('M-12 31L-7 -4H8L13 31Z','#ffdf99');path('M0 31L2 -4H8L13 31Z','#e99654')
+ path('M-13 -2L0 -16L13 -2Z','#9d4131');box(-5,17,7,14,3,'#85402e')
+ c.rotate(t*.34)
+ for(let i=0;i<4;i++){c.rotate(PI/2);path('M0 0V-38H-8L-5 -11H-1V0Z','#ffedb7')}
+ oval(0,0,3,3,'#804031');c.restore()
+ path('M0 315Q159 318 400 421V600H0Z','#789443')
+ for(let j=0;j<6;j++)path('M'+(j*32-60)+' 460Q'+(j*28)+' 390 224 349Q'+(j*28+26)+' 390 '+(j*32-33)+' 460Z','#9aac49')
+ path('M0 430Q240 326 400 323V640H0Z','#4f7f46')
+ for(let i=0;i<9;i++)tree(410-i*15,343+i*4,.47-i*.03)
+ for(let i=0;i<6;i++)tree(i*24,376+i*4,.55-i*.05)
+ box(0,414,400,226,0,grad(414,160,'#739646','#346347','#153d36'))
+ tree(2,426,1.15);tree(395,417,1.3)
+ for(let i=1;i<76;i++){
+  let x=(i*79)%400,y=452+i*11%99
+  oval(x,y,6,2,'#aabb564c',i)
+  if(i%4===0){oval(x,y,2,2,'#ffdd7d');oval(x+4,y-1,2.4,2.4,'#fff6bf')}
+ }
+ for(let i=1;i<=25;i++)oval((i*57+t*4)%400,174+i*67%240+sin(i+t)*7,1.4,1.4,'#ffffdaae')
+}
+function fruit(a,x){
+ c.save();c.translate(x,a.y);c.scale(a.r/20,a.r/20);c.rotate(.13*sin(a.x*.08+a.y*.06))
+ const colors=palette[a.kind]
+ oval(1,2,20,20,'#77352540')
+ const g=c.createRadialGradient(-8,-11,1,0,0,23)
+ colors.forEach((col,i)=>g.addColorStop(i*.5,col))
+ oval(0,0,20,20,g);oval(-10,-10,5,2.6,'#fff8d5b9',-.66)
+ path('M-1 -17Q-1 -24 2 -27L5 -26Q1 -21 1 -17Z','#623a2d')
+ path('M2 -21Q8 -34 19 -27Q12 -17 2 -21','#247147')
+ path('M2 -21Q8 -34 19 -27Q10 -27 2 -21','#a5ce50')
+ for(let k of [-1,1]){oval(7*k,1,1.9,2.7,'#432631');oval(7*k-.5,.1,.64,.8,'#fff');oval(11*k,5,3.3,1.9,'#ff9a88')}
+ c.lineWidth=1.5;c.strokeStyle='#512124';c.stroke(new Path2D('M-3 4Q0 8 3 4'));c.restore()
+}
+function basket(mid){
+ c.save();c.translate(mid,0)
+ oval(0,540,111,13,'#122d294c')
+ box(-99,421,198,114,12,'#69381e')
+ box(-92,427,184,99,8,grad(427,98,'#99512b','#673724'))
+ for(let i=-88;i<=90;i+=16)box(i,426,8,100,2,'#ffb05c29')
+ for(let a of caught)fruit(a,a.x)
+ if(fly)fruit(fly,fly.x-mid)
+ for(let k of [-1,1]){
+  box(k*95-6,423,12,104,5,'#df893e')
+  box(k*95-5,424,4,91,2,'#ffd77b')
+  box(k*95-10,420,20,12,5,'#b05129');box(k*95-10,419,20,8,4,'#ffbe59')
+ }
+ box(-101,508,202,30,8,'#844120')
+ for(let j=0;j<3;j++)for(let i=0;i<10;i++){
+  let x=-99+20*i
+  box(x,509+9*j,19,8,3,grad(509+9*j,8,...((j+i)%2?['#ffd87b','#e28638']:['#efa846','#b65a23'])))
+ }
+ box(-104,506,208,8,4,'#ad5122');box(-104,504,208,7,5,'#ffd070')
+ oval(0,518,15,15,'#8a4823');oval(0,517,13,13,'#ffc458');text('✦',0,523,17,'#9c4928')
+ c.restore()
+}
+function draw(){
+ landscape()
+ const dark='#173d38',ivory='#fff9df',mid=center(t)
+ text('Orchard Drift',200,44,36,'#fff3bd','Georgia');text('Orchard Drift',200,42,36,dark,'Georgia')
+ box(26,63,348,34,17,'#fff8e5df')
+ text(caught.length+' / 12',75,86,17,dark)
+ text(score+' pts',193,86,17,dark)
+ for(let i=0;i<3;i++)text('♥',302+21*i,87,21,i<3-misses?'#d84237':'#c9bca0','Arial')
+ if(wind)for(let i=0;i<6;i++){
+  const x=((t*wind*.83+12000+157*i)%460+460)%460-30,y=178+i*36+10*sin(i*2+t*2)
+  oval(x,y,7,3,'#73953d',sin(t*3+i)*.86)
+  oval(x-18*Math.sign(wind),y+2,8,1,'#fff8dba1')
+ }
+ if(!fly){
+  let a=next()
+  for(let i=1;i<=11;i++){
+   let s=i*.065,x=aim+wind*s*s/2,y=startY+510*s*s
+   if(i>3){oval(x,y,3.5,3.5,'#6a422958');oval(x,y,2.5,2.5,ivory)}
+  }
+  fruit(a,aim)
+ }
+ basket(mid)
+ for(let p of sparks)text('✦',p.x,p.y,14,ivory)
+ if(ttl>0)text(note,mid,393+ttl*25,18,ivory)
+ box(0,554,400,86,0,'#153e37')
+ text(!wind?'Calm air':(wind<0?'← '.repeat(Math.ceil(abs(wind)/62)):'')+'Wind'+(wind>0?' →'.repeat(Math.ceil(abs(wind)/62)):''),200,579,16,'#ffd482')
+ text(!begun?'Drag to aim · Release to drop':fly?'Watch the basket…':'Release ahead of the basket',200,604,18,ivory)
+ text(!begun?'Catch 12 fruits before 3 misses':streak+' in a row   ·   Best '+max(best,score),200,626,13,'#b9ddbc')
+}
+function frame(now){
+ if(mode==='play'){
+  carry+=last?min(.09,(now-last)/1000):0
+  while(carry>=1/120&&mode==='play'){tick(1/120);carry-=1/120}
+  draw()
+ }
+ last=now;requestAnimationFrame(frame)
+}
+draw();requestAnimationFrame(frame)
+
+</script></body></html>

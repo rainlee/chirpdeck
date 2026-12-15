@@ -60,6 +60,14 @@ Use one 4.5 kB module to play the free cues without downloading WAV files. Call 
 npm install ./chirpdeck-game-audio-1.0.1.tgz
 ```
 
+## Play Orchard Drift
+
+[Play in your browser](https://chirpdeck.pages.dev/orchard-drift/?ref=github) · [Download for offline play](https://github.com/rainlee/chirpdeck/releases/download/orchard-drift-v1.0.0/Orchard-Drift.html)
+
+Can you catch all twelve without a miss? Drag to line up a fruit with the moving basket, then release. Watch the leaves for changes in the wind. Made with AI assistance.
+
+[![Orchard Drift, a hillside orchard with a moving basket and a trail of falling fruit](orchard-card.png)](https://chirpdeck.pages.dev/orchard-drift/?ref=github)
+
 ## Play Tideletter
 
 [Start a voyage](https://chirpdeck.pages.dev/tideletter/?ref=github) · [Try the daily chart](https://chirpdeck.pages.dev/tideletter/?daily=1&ref=github) · [Save the offline game](Tideletter.html)
